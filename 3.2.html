@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bolt food pro max</title>
+<style>
+/* Pamata izkārtojums — šīs rindas nemaini */
+body { font-family: Arial, sans-serif; max-width: 680px; margin: 24px auto; padding: 16px; line-height: 1.6; background-color: #34BB78; color: #1e293b; }
+.panelis { background-color: #ffffff; border: 2px solid #cbd5e1; border-radius: 12px; padding: 18px; margin: 16px 0; }
+label { display: block; font-weight: bold; margin-top: 10px; }
+button, input { font: inherit; padding: 10px 14px; margin: 6px 0; }
+input { display: block; width: 100%; max-width: 280px; box-sizing: border-box; }
+button { cursor: pointer; background-color: #245b91; color: #ffffff; border: 0; border-radius: 8px; margin-top: 12px; }
+#atbilde { font-size: 18px; font-weight: bold; margin: 14px 0 4px; }
+img { max-width: 100%; height: auto; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<h1>Bolt food pro max</h1>
+<p id="apraksts">Tu esi Bolt food piegādātājs, kurš vēlas nopelnīt pēc iespējas vairāk punktus, piegādājot ēdienu klientiem. Spēles mērķis ir savākt pēc iespējas vairāk punktus.</p>
+<p id="noteikumi">Par katru piegādāto pasūtījumu saņem 10 punktus un vēl 5 sākuma punktus.</p>
+<div class="panelis">
+  <label for="vards">Spēlētāja vārds</label>
+  <input id="vards" value="Spēlētājs">
+
+  <label for="skaits">Piegādāto pasūtījumu skaits</label>
+  <input id="skaits" type="number" min="0" value="2">
+
+  <button onclick="paradit()">Aprēķināt punktus</button>
+  <p id="atbilde">Nospied pogu, lai redzētu rezultātu.</p>
+</div>
+<script>
+function paradit() {
+  const vards = document.getElementById("vards").value;
+  const skaits = Number(document.getElementById("skaits").value);
+  const punkti = skaits * 10 + 5;
+
+  document.getElementById("atbilde").textContent = vards + ": " + punkti + " punkti";
+}
+</script>
+</body>
+</html>
