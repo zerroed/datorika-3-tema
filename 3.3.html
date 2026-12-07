@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bolt food pro max</title>
+<title>Kuilis LV</title>
 <style>
 /* Pamata izkārtojums — šīs rindas nemaini */
-body { font-family: Arial, sans-serif; max-width: 680px; margin: 24px auto; padding: 16px; line-height: 1.6; background-color: #34BB78; color: #1e293b; }
+body { font-family: Arial, sans-serif; max-width: 680px; margin: 24px auto; padding: 16px; line-height: 1.6; background-color: #3463bb; color: #1e293b; }
 .panelis { background-color: #ffffff; border: 2px solid #cbd5e1; border-radius: 12px; padding: 18px; margin: 16px 0; }
 label { display: block; font-weight: bold; margin-top: 6px; }
 button, input { font: inherit; padding: 10px 14px; margin: 6px 0; }
@@ -18,13 +18,13 @@ img { max-width: 100%; height: auto; }
 </style>
 </head>
 <body>
-<h1>Bolt food pro max</h1>
-<p id="noteikumi">Savāc vismaz 20 punktus, lai uzvarētu piegādes spēli.</p>
+<h1>Kuilis LV</h1>
+<p id="noteikumi">Savāc vismaz 20 auras, lai uzvarētu spēli.</p>
 <div class="panelis">
   <label for="skaits">Tavi punkti</label>
   <input id="skaits" type="number" value="0">
   <button onclick="parbaudit()">Pārbaudīt</button>
-  <p id="atbilde">Ievadi punktus un nospied pogu.</p>
+  <p id="atbilde">Ievadi auras punktus un nospied pogu.</p>
 </div>
 <script>
 function parbaudit() {
@@ -32,12 +32,12 @@ function parbaudit() {
   let zina = "";
 
   if (punkti < 0) {
-    zina = "Kļūda: punkti nevar būt negatīvi!";
+    zina = "Kļūda: auras punkti nevar būt negatīvi!";
   } else if (punkti >= 20) {
     zina = "Uzvara! Tu sasniedzi mērķi!";
   } else {
     const pietrukst = 20 - punkti;
-    zina = "Turpini spēli! Līdz uzvarai vēl pietrūkst " + pietrukst + " punktu.";
+    zina = "Turpini spēli! Līdz uzvarai vēl pietrūkst " + pietrukst + "auras punktu.";
   }
 
   document.getElementById("atbilde").textContent = zina;
