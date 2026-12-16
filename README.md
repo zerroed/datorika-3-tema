@@ -1,6 +1,3 @@
-```{=html}
-<!-- Antropocēns -->
-```
 # Kuila ķērāja piedzīvojums
 
 *Mērķis:* savākt pēc iespējas vairāk auras, klikšķinot uz tām spēles
