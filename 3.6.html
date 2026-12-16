@@ -3,63 +3,60 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kuiļa stāsts</title>
+<title>Kuiļa piedzīvojums</title>
 <style>
-/* Pamata izkārtojums — šīs rindas nemaini */
-body { font-family: Arial, sans-serif; max-width: 680px; margin: 24px auto; padding: 16px; line-height: 1.6; background-color: #f8fafc; color: #1e293b; }
+
+body { font-family: Arial, sans-serif; max-width: 680px; margin: 24px auto; padding: 16px; line-height: 1.6; background-color: #e9e9e9; color: #1e293b; }
 .panelis { background-color: #ffffff; border: 2px solid #cbd5e1; border-radius: 12px; padding: 18px; margin: 16px 0; }
 .panelis p { margin: 8px 0; }
 label { display: block; font-weight: bold; margin-bottom: 4px; }
 input { font: inherit; padding: 8px 12px; width: 100%; max-width: 260px; box-sizing: border-box; margin-bottom: 12px; }
 button { font: inherit; padding: 10px 14px; margin: 4px 6px 4px 0; cursor: pointer; background-color: #245b91; color: #ffffff; border: 0; border-radius: 8px; }
 button.secondary { background-color: #475569; margin-top: 10px; }
+button:disabled { cursor: not-allowed; opacity: 0.6; }
 #atbilde { font-size: 18px; font-weight: bold; margin-top: 12px; }
 img { max-width: 100%; height: auto; }
 [hidden] { display: none !important; }
 </style>
 </head>
 <body>
-<h1>Auras ķērājs</h1>
-<p id="noteikumi">Atrodi auru vienā no šim vietām, bet tev ir ne vairāk kā 3 gājieni! 
-Ja uzmini 1 reize, saņemsi 15 punktus + 10 punktus par katru atlikušā gājiena punktu. Ja neuzminēsi, tad punkti būs 0.
-</p>
+
+<h1>Kuiļa piedzīvojums</h1>
+<p id="noteikumi">Atrodi auru vienā no piecām vietām, atrodot pareizo vietu ne vairāk kā 3 gājienos. Par uzvaru 1. gājienā saņem 35 punktus, 2. gājienā - 25 punktus, bet 3. gājienā - 15 punktus.</p>
 <div class="panelis">
-  <label for="vards">Kuilis</label>
+  <label for="vards">vārds</label>
   <input id="vards" value="Kuilis">
 
   <div id="pogas"></div>
 
-  <p id="atbilde">Izvēlies pirmo vietu, kur meklēt.</p>
+  <p id="atbilde" aria-live="polite">Izvēlies pirmo vietu, kur piegādāt pasūtījumu.</p>
   <p id="gajieni">Gājieni: 0 / 3 (atlikuši: 3)</p>
   <p id="punkti">Punkti: 0</p>
   <p id="marsruts">Pārbaudītās vietas: vēl nav</p>
   <button class="secondary" onclick="location.reload()">Sākt no jauna</button>
 </div>
 <script>
-// === 1. UZDEVUMS — MAINI ŠEIT: 5 savas vietas, mērķa vieta un gājienu limits ===
-const vietas = ["Mežs", "Upe", "Pils", "Kalns", "Pludmale"];
-const dargumuVieta = "Pludmale";
+
+// === 1. UZDEVUMS — Bolt Food piegādes vietas un klienta adrese ===
+const vietas = ["Pilsētas centrs", "Parka zona", "Bibliotēka", "Būda", "Daugavas pludmale"];
+const dargumuVieta = "Bibliotēka";
 const gajienuLimits = 3;
 
-// === SPĒLES STĀVOKĻA ATMIŅA ===
 const apmekletas = [];
 let gajieni = 0;
 let punkti = 0;
 let beigas = false;
 
-// Pielāgo sākuma uzrakstu izvēlētajam gājienu limitam.
 document.getElementById("gajieni").textContent = "Gājieni: 0 / " + gajienuLimits + " (atlikuši: " + gajienuLimits + ")";
 
-// === GATAVĀ DAĻA — cikls izveido vienu pogu katrai masīva vietai ===
 for (let i = 0; i < vietas.length; i = i + 1) {
   const poga = document.createElement("button");
-  poga.textContent = vietas[i];
+  poga.textContent = (i + 1) + ". " + vietas[i];
   poga.onclick = function () { izveleties(vietas[i]); };
   document.getElementById("pogas").append(poga);
 }
 
 function izveleties(vieta) {
-  // Ja spēle jau ir beigusies, tālākus klikšķus vairs nepieņem.
   if (beigas) {
     return;
   }
@@ -67,29 +64,33 @@ function izveleties(vieta) {
   const speletajs = document.getElementById("vards").value;
   gajieni = gajieni + 1;
   const atlikusie = gajienuLimits - gajieni;
-
-  // === 2. UZDEVUMS — PAPILDINI ŠEIT: pievieno izvēlēto vietu masīvam apmekletas ===
   apmekletas.push(vieta);
 
   let zina = "";
 
-  // === 2. UZDEVUMS — MAINI ŠEIT: punktu formula un trīs iznākumu paziņojumi ===
   if (vieta === dargumuVieta) {
     punkti = atlikusie * 10 + 15;
-    zina = "Uzvara! " + speletajs + " atrada auras vietā: " + vieta + "!";
+    zina = "Aura tika atrasta " + speletajs + "! Tu esi malacis, tu atradi auru vietā - " + vieta + " " + gajieni + ". gājienā, un tu saņēmi " + punkti + " punktus.";
     beigas = true;
   } else if (gajieni >= gajienuLimits) {
     punkti = 0;
-    zina = "Spēle galā, " + speletajs + "! Gājieni beigušies.";
+    zina = "Spēle galā, " + speletajs + "! Gājieni beigušies, un aura netika atrasta.";
     beigas = true;
   } else {
-    zina = "Šeit auras nav (" + vieta + "). Atlikuši gājieni: " + atlikusie;
+    zina = "Šeit ne atradi auru (" + vieta + "). Atlikuši gājieni: " + atlikusie + ".";
   }
 
   document.getElementById("atbilde").textContent = zina;
   document.getElementById("gajieni").textContent = "Gājieni: " + gajieni + " / " + gajienuLimits + " (atlikuši: " + atlikusie + ")";
   document.getElementById("punkti").textContent = "Punkti: " + punkti;
   document.getElementById("marsruts").textContent = "Pārbaudītās vietas: " + apmekletas.join(" → ");
+
+  if (beigas) {
+    const pogas = document.querySelectorAll("#pogas button");
+    for (let i = 0; i < pogas.length; i = i + 1) {
+      pogas[i].disabled = true;
+    }
+  }
 }
 </script>
 </body>
